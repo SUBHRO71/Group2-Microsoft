@@ -1,0 +1,4 @@
+user_id,full_name,email,role,is_active,created_at
+1,Admin User,admin@campus.edu,Admin,true,2026-08-01T09:00:00
+2,Alice Student,alice@campus.edu,User,true,2026-08-01T09:05:00
+3,Meera Nair,meera@campus.edu,User,true,2026-08-01T09:10:00

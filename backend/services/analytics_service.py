@@ -1,65 +1,59 @@
-"""
-Dashboard analytics — implemented by the backend teammate.
-"""
-from datetime import datetime, date, time
+"""Dashboard statistics computed from CSV data."""
 
-from backend.database import SessionLocal, init_db
-from backend.models import Event, EventStatus, Venue, VenueStatus
+from datetime import date, datetime, time
+
+from backend.csv_store import bool_value, parse_datetime, read_rows
+from backend.repositories import bookings, maintenance, venues
 
 
-def _session():
-    init_db()
-    return SessionLocal()
+def _overlaps(start_a, end_a, start_b, end_b):
+    return start_a < end_b and start_b < end_a
 
 
 def get_dashboard_stats() -> dict:
-    db = _session()
-    try:
-        pending = (
-            db.query(Event)
-            .filter(Event.status.in_([EventStatus.SUBMITTED, EventStatus.UNDER_REVIEW]))
-            .count()
-        )
-        confirmed = db.query(Event).filter(Event.status == EventStatus.CONFIRMED).count()
+    pending = sum(1 for row in read_rows("booking_requests.csv") if row.get("status") == "Pending")
+    confirmed = sum(1 for row in bookings.load_bookings() if row.get("status") == "Confirmed")
 
-        today_start = datetime.combine(date.today(), time.min)
-        today_end = datetime.combine(date.today(), time.max)
-        venues = db.query(Venue).all()
-        available = 0
-        blocked = 0
+    today_start = datetime.combine(date.today(), time.min)
+    today_end = datetime.combine(date.today(), time.max)
+    available = 0
+    blocked = 0
 
-        for v in venues:
-            if v.status == VenueStatus.DISABLED:
-                blocked += 1
-                continue
-            if (
-                v.maintenance_start
-                and v.maintenance_end
-                and v.maintenance_start <= today_end
-                and v.maintenance_end >= today_start
-            ):
-                blocked += 1
-                continue
-            occupied = (
-                db.query(Event)
-                .filter(
-                    Event.venue_id == v.id,
-                    Event.status == EventStatus.CONFIRMED,
-                    Event.start_datetime <= today_end,
-                    Event.end_datetime >= today_start,
-                )
-                .first()
+    for venue in venues.get_all_venues():
+        if not bool_value(venue.get("is_active"), True):
+            blocked += 1
+            continue
+        venue_id = venue["venue_id"]
+        maintenance_block = any(
+            row.get("venue_id") == venue_id
+            and row.get("status") in {"Scheduled", "Active"}
+            and _overlaps(
+                today_start,
+                today_end,
+                parse_datetime(row["start_datetime"]),
+                parse_datetime(row["end_datetime"]),
             )
-            if occupied:
-                blocked += 1
-            else:
-                available += 1
+            for row in maintenance.load_maintenance()
+        )
+        booking_block = any(
+            row.get("venue_id") == venue_id
+            and row.get("status") == "Confirmed"
+            and _overlaps(
+                today_start,
+                today_end,
+                parse_datetime(row["start_datetime"]),
+                parse_datetime(row["end_datetime"]),
+            )
+            for row in bookings.load_bookings()
+        )
+        if maintenance_block or booking_block:
+            blocked += 1
+        else:
+            available += 1
 
-        return {
-            "pending_requests": pending,
-            "confirmed_events": confirmed,
-            "available_venues": available,
-            "blocked_venues": blocked,
-        }
-    finally:
-        db.close()
+    return {
+        "pending_requests": pending,
+        "confirmed_events": confirmed,
+        "available_venues": available,
+        "blocked_venues": blocked,
+    }

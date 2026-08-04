@@ -1,0 +1,5 @@
+request_id,requester_id,event_name,event_type,description,expected_attendees,start_datetime,end_datetime,venue_id,status,submitted_at,reviewed_by,reviewed_at,review_comment
+1,2,Morning Seminar,seminar,Campus seminar,80,2026-08-04T10:00:00,2026-08-04T12:00:00,1,Approved,2026-08-01T11:00:00,1,2026-08-01T12:00:00,Approved
+2,2,AI Workshop,workshop,Hands-on AI workshop,50,2026-08-05T14:00:00,2026-08-05T17:00:00,2,Pending,2026-08-01T13:00:00,,,
+3,3,Hackathon Prep,hackathon,Inter-college hackathon preparation,200,2026-08-06T09:00:00,2026-08-06T18:00:00,1,Rejected,2026-08-01T14:00:00,1,2026-08-01T15:00:00,Capacity exceeds venue limit
+4,2,Club Meeting,club_meeting,AI Club meeting,30,2026-08-06T18:00:00,2026-08-06T20:00:00,5,Approved,2026-08-01T16:00:00,1,2026-08-01T17:00:00,Approved

@@ -35,8 +35,8 @@ def reject_request(request_id: int, reviewer_id: int = 1, reason: str = "") -> d
     return event_service.reject_request(request_id, reviewer_id, reason)
 
 
-def cancel_event(event_id: int, reason: str = "Cancelled by user") -> dict:
-    return event_service.cancel_event(event_id, reason)
+def cancel_event(event_id: int, reason: str = "Cancelled by user", actor_id: int = 1) -> dict:
+    return event_service.cancel_event(event_id, reason, actor_id)
 
 
 def get_pending_requests() -> list[dict]:

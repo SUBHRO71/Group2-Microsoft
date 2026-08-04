@@ -1,0 +1,7 @@
+history_id,request_id,booking_id,from_status,to_status,changed_by,changed_at,comment
+1,1,,Pending,Approved,1,2026-08-01T12:00:00,Capacity and availability validated
+2,2,,,Pending,2,2026-08-01T13:00:00,Request submitted
+3,3,,Pending,Rejected,1,2026-08-01T15:00:00,Capacity exceeds venue limit
+4,4,,Pending,Approved,1,2026-08-01T17:00:00,Capacity and availability validated
+5,,1,,Confirmed,1,2026-08-01T12:00:00,Booking created from approved request
+6,,2,,Confirmed,1,2026-08-01T17:00:00,Booking created from approved request

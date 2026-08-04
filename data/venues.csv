@@ -1,0 +1,6 @@
+venue_id,name,venue_type,capacity,location,amenities,is_active,created_at
+1,Seminar Hall A,seminar_hall,120,Academic Block,Projector;Microphone;AC,true,2026-08-01T09:00:00
+2,Main Auditorium,auditorium,500,Central Campus,Projector;Sound System;AC,true,2026-08-01T09:00:00
+3,Conference Room C,conference_room,40,Admin Block,Whiteboard;WiFi;AC,true,2026-08-01T09:00:00
+4,Central Amphitheatre,open_area,300,Central Campus,Stage;Sound System,true,2026-08-01T09:00:00
+5,Innovation Lab,lab,60,Technology Block,Lab PCs;Projector;WiFi;AC,true,2026-08-01T09:00:00
