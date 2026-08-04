@@ -1,0 +1,374 @@
+# 🎓 Campus Event Management System
+
+A lightweight Campus Event Management System built using **Python** and **Streamlit** that digitizes the complete event booking workflow within a university.
+
+The system allows students and clubs to submit event requests while enabling administrators to review, approve, reject, and manage bookings with proper validation of venue availability, maintenance schedules, and capacity constraints.
+
+---
+
+# Team
+
+Group 2 – Microsoft Hackathon
+
+---
+
+# Problem Statement
+
+Universities often manage events using spreadsheets, emails, and informal communication, leading to:
+
+- Venue conflicts
+- Double bookings
+- Lack of approval workflow
+- No centralized tracking
+- Manual coordination
+- Poor visibility into event status
+
+This application provides a centralized platform for managing the complete event lifecycle.
+
+---
+
+# Features
+
+## User
+
+- Submit Event Request
+- View Venue Availability
+- Track Request Status
+- View Confirmed Events
+
+---
+
+## Admin
+
+- View Pending Requests
+- Approve Requests
+- Reject Requests
+- Cancel Confirmed Events
+- Manage Venue Maintenance
+- View Dashboard Statistics
+
+---
+
+# Business Rules Implemented
+
+- Every event must have a start time, end time and venue.
+- Venue cannot be double booked.
+- Venue under maintenance cannot be booked.
+- Capacity validation before request submission.
+- Every request starts as **Pending**.
+- Only Admin can approve/reject requests.
+- Approved requests become confirmed bookings.
+- Rejected requests immediately release the venue.
+- Cancelled bookings release the venue.
+- Booking history is preserved.
+
+---
+
+# Technology Stack
+
+- Python 3.12
+- Streamlit
+- CSV Storage
+- Pandas
+
+No external APIs or cloud services are used.
+
+---
+
+# Project Architecture
+
+```
+                    Streamlit UI
+                           │
+                           ▼
+                  Backend Services
+                           │
+        ┌──────────────────┼──────────────────┐
+        ▼                  ▼                  ▼
+ Validation Layer     Event Service     Venue Service
+        │                  │                  │
+        └──────────────────┼──────────────────┘
+                           ▼
+                    Storage Layer
+                           │
+        ┌──────────┬──────────┬──────────┬──────────┐
+        ▼          ▼          ▼          ▼
+     Users     Venues     Requests   Bookings
+                           │
+                           ▼
+                    Maintenance
+                           │
+                           ▼
+                   Status History
+```
+
+---
+
+# Folder Structure
+
+```
+Campus-Event-Management/
+
+│
+├── app.py
+│
+├── backend/
+│   ├── dashboard_service.py
+│   ├── event_service.py
+│   ├── validation.py
+│   └── venue_service.py
+│
+├── storage/
+│   ├── user_storage.py
+│   ├── venue_storage.py
+│   ├── request_storage.py
+│   ├── booking_storage.py
+│   ├── maintenance_storage.py
+│   └── history_storage.py
+│
+├── data/
+│   ├── users.csv
+│   ├── venues.csv
+│   ├── requests.csv
+│   ├── bookings.csv
+│   ├── maintenance.csv
+│   └── status_history.csv
+│
+├── pages/
+│   ├── Dashboard.py
+│   ├── Submit_Request.py
+│   ├── Pending.py
+│   ├── Confirmed.py
+│   ├── Venue_Status.py
+│   ├── Maintenance.py
+│   └── Admin.py
+│
+└── README.md
+```
+
+---
+
+# System Architecture
+
+## Presentation Layer
+
+Built using **Streamlit**.
+
+Responsible for:
+
+- Dashboard
+- User Interface
+- Admin Interface
+- Venue Status
+- Request Submission
+
+---
+
+## Backend Layer
+
+Contains all business logic.
+
+Responsible for:
+
+- Capacity Validation
+- Booking Conflict Detection
+- Venue Availability
+- Approval Workflow
+- Cancellation Workflow
+- Dashboard Statistics
+
+---
+
+## Storage Layer
+
+Uses CSV files as the local database.
+
+Responsible for:
+
+- Reading records
+- Writing records
+- Updating records
+- Maintaining history
+
+---
+
+# Workflow
+
+```
+User
+
+    │
+
+Submit Event Request
+
+    │
+
+Validation
+
+    │
+
+Pending Request
+
+    │
+
+Admin Review
+
+ ┌──────────────┐
+ │              │
+Approve      Reject
+ │              │
+ │              │
+Booking      Closed
+ │
+ │
+Confirmed Event
+ │
+Cancel
+ │
+Venue Released
+```
+
+---
+
+# Validation Flow
+
+```
+Submit Request
+
+        │
+
+Venue Exists?
+
+        │
+
+Capacity Valid?
+
+        │
+
+Maintenance Check
+
+        │
+
+Booking Conflict
+
+        │
+
+Create Pending Request
+```
+
+---
+
+# CSV Database
+
+## users.csv
+
+Stores users and roles.
+
+---
+
+## venues.csv
+
+Stores venue information.
+
+---
+
+## requests.csv
+
+Stores all event requests.
+
+---
+
+## bookings.csv
+
+Stores approved bookings.
+
+---
+
+## maintenance.csv
+
+Stores blocked venues.
+
+---
+
+## status_history.csv
+
+Stores complete audit trail.
+
+---
+
+# Assumptions
+
+- Authentication is not implemented.
+- User/Admin role is selected through the UI.
+- CSV files act as the local database.
+- All timestamps use ISO-8601 format.
+- Only Approved bookings reserve venues.
+- Rejected and Cancelled requests immediately release the venue.
+
+---
+
+# Trade-offs
+
+Due to the hackathon time constraint:
+
+- CSV used instead of SQL database.
+- Authentication omitted.
+- Notifications omitted.
+- Alternative venue recommendation omitted.
+- Email integration omitted.
+
+---
+
+# Future Improvements
+
+- SQLite/PostgreSQL Database
+- User Authentication
+- Email Notifications
+- Calendar View
+- Venue Recommendation Engine
+- QR Code Event Check-in
+- Analytics Dashboard
+- Role Based Access Control
+- REST API
+- Docker Deployment
+
+---
+
+# How to Run
+
+Clone the repository
+
+```bash
+git clone <repository-url>
+```
+
+Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application
+
+```bash
+streamlit run app.py
+```
+
+---
+
+# Demo Flow
+
+1. User submits event request.
+2. System validates capacity and venue availability.
+3. Request enters Pending state.
+4. Admin approves or rejects request.
+5. Approved request becomes a confirmed booking.
+6. Venue is reserved.
+7. Admin/User cancels booking.
+8. Venue becomes available again.
+
+---
+
+# License
+
+This project was developed as part of the VIT Microsoft Hackathon for educational purposes.
